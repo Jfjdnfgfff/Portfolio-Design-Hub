@@ -150,7 +150,6 @@ function Navbar() {
       <div className="font-bold text-lg">مصمم.كوم</div>
       <div className="flex items-center gap-5 text-sm">
         <a href="#services" className="text-muted-foreground hover:text-foreground transition-colors">الخدمات</a>
-        <a href="#portfolio" className="text-muted-foreground hover:text-foreground transition-colors">أعمالي</a>
         <a href="#contact" className="hover:opacity-80 transition-opacity">
           <Button size="sm" className="rounded-full h-8 px-4 text-xs font-bold">تواصل معي</Button>
         </a>
@@ -174,14 +173,9 @@ function Hero() {
         <p className="text-muted-foreground max-w-md text-sm leading-relaxed mb-10">
           أصمّم مواقع احترافية وعصرية لأصحاب الأعمال الطموحين. أجمع بين الإبداع البصري والأداء التقني.
         </p>
-        <div className="flex items-center gap-4 flex-wrap">
-          <Button size="lg" className="rounded-full h-12 px-8 font-bold" asChild>
-            <a href="#contact">ابدأ مشروعك</a>
-          </Button>
-          <a href="#portfolio" className="text-sm text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline">
-            شاهد أعمالي
-          </a>
-        </div>
+        <Button size="lg" className="rounded-full h-12 px-8 font-bold" asChild>
+          <a href="#contact">ابدأ مشروعك</a>
+        </Button>
       </div>
     </section>
   );
@@ -215,41 +209,6 @@ function Services() {
   );
 }
 
-// ─── Portfolio ────────────────────────────────────────────────────────────────
-
-function Portfolio() {
-  const projects = [
-    { title: "متجر النور", category: "تجارة إلكترونية", image: "/portfolio-1.png" },
-    { title: "لوحة السحابة", category: "منصة SaaS", image: "/portfolio-2.png" },
-    { title: "مجلة الأناقة", category: "موقع تحريري", image: "/portfolio-3.png" },
-    { title: "تطبيق الثروة", category: "تطبيق مالي", image: "/portfolio-4.png" },
-  ];
-
-  return (
-    <section id="portfolio" className="py-24 px-6 border-t border-border bg-card" dir="rtl">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold mb-12">أعمال مختارة</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((p) => (
-            <div key={p.title} className="group relative overflow-hidden rounded-xl">
-              <div className="aspect-[4/3] bg-muted overflow-hidden">
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="absolute inset-0 bg-background/85 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-center">
-                <p className="text-primary text-xs font-mono mb-1">{p.category}</p>
-                <h3 className="font-bold text-xl">{p.title}</h3>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 // ─── Contact ──────────────────────────────────────────────────────────────────
 
@@ -309,7 +268,15 @@ function Contact() {
           <div className="space-y-4 text-sm">
             <div>
               <p className="text-muted-foreground text-xs mb-1">واتساب</p>
-              <p className="font-mono text-primary">+966 5X XXX XXXX</p>
+              <a
+                href="https://wa.me/9640771773954"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-primary hover:underline"
+                dir="ltr"
+              >
+                0771773954
+              </a>
             </div>
             <div>
               <p className="text-muted-foreground text-xs mb-1">الموقع</p>
@@ -413,7 +380,6 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
-        <Portfolio />
         <Contact />
       </main>
       <Footer onAdminOpen={() => setAdminOpen(true)} />
