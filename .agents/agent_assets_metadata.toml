@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "_sWkEDLmBc2PdTprEwfga"
+uri = "file://artifacts/portfolio/public/portfolio-1.png"
+type = "image"
+title = "Ecommerce dark mockup"
+
+[[generated]]
+id = "mwJrc01zyFR3qtfZWa74Y"
+uri = "file://artifacts/portfolio/public/portfolio-2.png"
+type = "image"
+title = "SaaS dashboard mockup"
+
+[[generated]]
+id = "Kn6SpN0bR5Q5VM_aY2AUC"
+uri = "file://artifacts/portfolio/public/portfolio-3.png"
+type = "image"
+title = "Editorial landing page"
+
+[[generated]]
+id = "s13HTKMdXqfhrU8XJJKNq"
+uri = "file://artifacts/portfolio/public/portfolio-4.png"
+type = "image"
+title = "Fintech app landing page"

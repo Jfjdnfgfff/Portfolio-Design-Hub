@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for web designer portfolio
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: contacts
+    description: Contact / project inquiry operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,62 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /contacts:
+    post:
+      operationId: createContact
+      tags: [contacts]
+      summary: Submit a project inquiry
+      description: A visitor submits their name, WhatsApp number, and project details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Contact inquiry submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contact"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+    get:
+      operationId: listContacts
+      tags: [contacts]
+      summary: List all contact inquiries
+      description: Returns all project inquiries submitted by visitors
+      responses:
+        "200":
+          description: List of contact inquiries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Contact"
+
+  /contacts/stats:
+    get:
+      operationId: getContactStats
+      tags: [contacts]
+      summary: Get inquiry statistics
+      description: Returns total count and recent inquiry count
+      responses:
+        "200":
+          description: Contact statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +92,54 @@ components:
       required:
         - status
 
+    Contact:
+      type: object
+      required: [id, firstName, lastName, whatsapp, projectDetails, createdAt]
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        whatsapp:
+          type: string
+        projectDetails:
+          type: string
+        createdAt:
+          type: string
+
+    ContactInput:
+      type: object
+      required: [firstName, lastName, whatsapp, projectDetails]
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+        lastName:
+          type: string
+          minLength: 1
+        whatsapp:
+          type: string
+          minLength: 7
+        projectDetails:
+          type: string
+          minLength: 10
+
+    ContactStats:
+      type: object
+      required: [total, thisWeek, thisMonth]
+      properties:
+        total:
+          type: integer
+        thisWeek:
+          type: integer
+        thisMonth:
+          type: integer
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
