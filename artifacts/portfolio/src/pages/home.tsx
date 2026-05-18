@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useCreateContact, useGetContactStats, useListContacts, getGetContactStatsQueryKey, getListContactsQueryKey } from "@workspace/api-client-react";
+import { useCreateContact, getGetContactStatsQueryKey, getListContactsQueryKey } from "@workspace/api-client-react";
+
 import { useToast } from "@/hooks/use-toast";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -154,67 +155,6 @@ function Portfolio() {
   );
 }
 
-function Stats() {
-  const { data: stats } = useGetContactStats({ query: { queryKey: getGetContactStatsQueryKey() } });
-  const { data: contacts } = useListContacts({ query: { queryKey: getListContactsQueryKey() } });
-
-  return (
-    <section className="py-32 px-6 border-y border-border overflow-hidden" dir="rtl">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-1">
-            <h2 className="text-3xl font-bold mb-6">بالأرقام</h2>
-            <p className="text-sm text-muted-foreground mb-8 leading-relaxed">
-              الشفافية تبني الثقة. هذه إحصائيات حقيقية لطلبات المشاريع الواردة.
-            </p>
-            <div className="space-y-6 text-sm">
-              <div className="flex justify-between border-b border-border pb-4">
-                <span className="text-muted-foreground">إجمالي الطلبات</span>
-                <span className="text-primary font-bold font-mono">{stats?.total ?? 0}</span>
-              </div>
-              <div className="flex justify-between border-b border-border pb-4">
-                <span className="text-muted-foreground">هذا الشهر</span>
-                <span className="text-primary font-bold font-mono">{stats?.thisMonth ?? 0}</span>
-              </div>
-              <div className="flex justify-between border-b border-border pb-4">
-                <span className="text-muted-foreground">هذا الأسبوع</span>
-                <span className="text-primary font-bold font-mono">{stats?.thisWeek ?? 0}</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-2 relative">
-            <h3 className="font-mono text-sm text-primary mb-6 uppercase tracking-widest">آخر الطلبات الواردة</h3>
-            <div className="h-[300px] overflow-hidden relative">
-              <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background z-10 pointer-events-none" />
-              <motion.div
-                animate={{ y: ["0%", "-50%"] }}
-                transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-                className="space-y-4"
-              >
-                {contacts?.concat(contacts ?? []).map((contact, i) => (
-                  <div key={`${contact.id}-${i}`} className="p-4 bg-card border border-border rounded-lg flex items-start gap-4">
-                    <div className="w-2 h-2 mt-2 bg-primary rounded-full shadow-[0_0_10px_rgba(184,255,43,0.5)] shrink-0" />
-                    <div>
-                      <p className="font-bold">{contact.firstName} {contact.lastName}</p>
-                      <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{contact.projectDetails}</p>
-                      <p className="font-mono text-[10px] text-muted-foreground/50 mt-2">
-                        {new Date(contact.createdAt).toLocaleDateString("ar-SA")}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-                {!contacts?.length && (
-                  <div className="text-muted-foreground text-sm py-8 text-center">لا توجد طلبات حتى الآن.</div>
-                )}
-              </motion.div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const formSchema = z.object({
   firstName: z.string().min(2, "الاسم الأول مطلوب"),
@@ -404,7 +344,6 @@ export default function Home() {
         <Hero />
         <Services />
         <Portfolio />
-        <Stats />
         <Contact />
       </main>
       <Footer />
