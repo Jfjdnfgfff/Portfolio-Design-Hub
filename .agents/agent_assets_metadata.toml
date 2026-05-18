@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "_sWkEDLmBc2PdTprEwfga"
@@ -24,3 +23,9 @@ id = "s13HTKMdXqfhrU8XJJKNq"
 uri = "file://artifacts/portfolio/public/portfolio-4.png"
 type = "image"
 title = "Fintech app landing page"
+
+[[outputs]]
+id = "qF_UGZZw4raJUDfTFupMD"
+uri = "file://index-html.zip"
+type = "unspecified"
+title = "index.html — الموقع كاملاً"

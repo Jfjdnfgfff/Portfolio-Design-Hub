@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصمم مواقع احترافي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --card: #111111;
+      --border: #1f1f1f;
+      --text: #f0f0f0;
+      --muted: #666;
+      --primary: #aaff00;
+      --primary-dark: #88cc00;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    /* ── Navbar ─────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 32px;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo { font-weight: 800; font-size: 18px; }
+
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #000;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    /* ── Hero ───────────────────────────────── */
+    #hero {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 32px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 7rem);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    h1 .dim { color: rgba(240,240,240,0.15); }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 36px;
+    }
+
+    /* ── Section base ───────────────────────── */
+    section {
+      border-top: 1px solid var(--border);
+      padding: 80px 32px;
+    }
+
+    .section-inner { max-width: 900px; margin: 0 auto; }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 48px;
+    }
+
+    /* ── Services ───────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+    .service-card:hover { border-color: rgba(170,255,0,0.4); }
+
+    .service-num {
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .service-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .service-desc { color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    /* ── Contact ────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    .contact-info-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 16px; }
+
+    .contact-info-desc { color: var(--muted); font-size: 14px; line-height: 1.8; margin-bottom: 28px; }
+
+    .contact-detail-label { color: var(--muted); font-size: 11px; margin-bottom: 4px; }
+
+    .contact-detail-value {
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .contact-detail-value:hover { text-decoration: underline; }
+
+    /* Form */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--primary); }
+    .form-input.error, .form-textarea.error { border-color: #ff4444; }
+
+    .form-textarea { resize: none; min-height: 110px; }
+
+    .form-error { color: #ff6666; font-size: 11px; margin-top: 4px; display: none; }
+    .form-error.show { display: block; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary);
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { opacity: 0.85; }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── Toast ──────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #111;
+      border: 1px solid #222;
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 9999;
+      transition: transform 0.3s ease;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.success { border-color: #1a3a00; background: #0d1f00; }
+    .toast.error-toast { border-color: #3a0000; background: #1f0000; }
+
+    /* ── Admin Modal ────────────────────────── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+
+    .admin-modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.7);
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .admin-header-right { display: flex; align-items: center; gap: 12px; }
+
+    .btn-close, .btn-logout {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.2s;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .btn-close:hover, .btn-logout:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .admin-body { flex: 1; overflow-y: auto; padding: 24px; }
+
+    /* Login form inside modal */
+    .login-form {
+      max-width: 280px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .lock-icon {
+      width: 56px; height: 56px;
+      background: rgba(170,255,0,0.1);
+      border: 1px solid rgba(170,255,0,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 22px;
+    }
+
+    .login-hint { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+
+    .contacts-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .contact-count { color: var(--muted); font-size: 12px; margin-bottom: 16px; }
+
+    .contact-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .contact-icon { color: var(--primary); flex-shrink: 0; margin-top: 1px; }
+
+    .contact-item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .contact-name { font-weight: 700; font-size: 14px; }
+    .contact-date { color: var(--muted); font-size: 11px; }
+    .contact-wa { color: var(--primary); text-decoration: none; font-size: 12px; direction: ltr; display: inline-block; }
+    .contact-wa:hover { text-decoration: underline; }
+    .contact-details { color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+    .empty-state { text-align: center; padding: 60px 0; color: var(--muted); }
+    .empty-icon { font-size: 40px; opacity: 0.2; margin-bottom: 12px; }
+
+    /* ── Footer ─────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 32px;
+    }
+
+    .footer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo { font-weight: 800; }
+
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a { color: var(--muted); text-decoration: none; font-size: 18px; transition: color 0.2s; }
+    .footer-socials a:hover { color: var(--primary); }
+
+    .footer-right { display: flex; align-items: center; gap: 14px; }
+
+    .footer-year { color: var(--muted); font-size: 12px; }
+
+    .btn-admin {
+      background: none;
+      border: none;
+      color: rgba(102,102,102,0.4);
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 10px;
+      transition: color 0.2s;
+      padding: 0;
+    }
+    .btn-admin:hover { color: var(--muted); }
+
+    /* ── Dot indicator ───────────────────────── */
+    .dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 8px rgba(170,255,0,0.6); }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      #hero { padding: 90px 20px 50px; }
+      section { padding: 64px 20px; }
+      footer { padding: 24px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-logo">مصمم.كوم</div>
+    <div class="nav-links">
+      <a href="#services">الخدمات</a>
+      <a href="#contact" class="btn-primary">تواصل معي</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div id="hero">
+    <p class="hero-tag">مصمم مواقع احترافي</p>
+    <h1>
+      تجارب رقمية<br />
+      <span class="dim">تصنع الفرق</span><br />
+      وتُحقق النتائج.
+    </h1>
+    <p class="hero-desc">
+      أصمّم مواقع احترافية وعصرية لأصحاب الأعمال الطموحين.
+      أجمع بين الإبداع البصري والأداء التقني.
+    </p>
+    <a href="#contact" class="btn-primary" style="font-size:15px; padding:14px 32px;">ابدأ مشروعك</a>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="section-inner">
+      <h2>خدماتي</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">٠١</div>
+          <div class="service-title">تصميم المواقع</div>
+          <div class="service-desc">مواقع مذهلة تعكس هوية علامتك التجارية وتجذب العملاء.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">٠٢</div>
+          <div class="service-title">واجهات المستخدم</div>
+          <div class="service-desc">تجارب مستخدم سلسة ومصممة لزيادة التحويلات.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">٠٣</div>
+          <div class="service-title">المتاجر الإلكترونية</div>
+          <div class="service-desc">متاجر متكاملة وسريعة تحقق المبيعات.</div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">٠٤</div>
+          <div class="service-title">صفحات الهبوط</div>
+          <div class="service-desc">صفحات مقنعة تحول الزوار إلى عملاء حقيقيين.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info-title">لنتحدث.</div>
+          <p class="contact-info-desc">
+            أخبرني عن مشروعك وسأتواصل معك على الواتساب لمناقشة التفاصيل.
+          </p>
+          <div style="margin-bottom:16px;">
+            <div class="contact-detail-label">واتساب</div>
+            <a class="contact-detail-value" href="https://wa.me/9640771773954" target="_blank" dir="ltr">0771773954</a>
+          </div>
+          <div>
+            <div class="contact-detail-label">الموقع</div>
+            <div style="font-size:14px;font-weight:600;">متاح للعمل عن بُعد</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div>
+                <label class="form-label" for="firstName">الاسم الأول</label>
+                <input class="form-input" id="firstName" type="text" placeholder="محمد" />
+                <div class="form-error" id="err-firstName">الاسم الأول مطلوب</div>
+              </div>
+              <div>
+                <label class="form-label" for="lastName">اسم العائلة</label>
+                <input class="form-input" id="lastName" type="text" placeholder="العمري" />
+                <div class="form-error" id="err-lastName">اسم العائلة مطلوب</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="whatsapp">رقم الواتساب</label>
+              <input class="form-input" id="whatsapp" type="tel" placeholder="+964 07X XXX XXXX" dir="ltr" style="text-align:right;" />
+              <div class="form-error" id="err-whatsapp">رقم واتساب صحيح مطلوب</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="projectDetails">تفاصيل المشروع</label>
+              <textarea class="form-textarea" id="projectDetails" placeholder="أخبرني عن مشروعك: ما هو نشاطك التجاري؟ ماذا تحتاج؟ ما هي ميزانيتك التقريبية؟"></textarea>
+              <div class="form-error" id="err-projectDetails">يرجى كتابة تفاصيل مشروعك (10 أحرف على الأقل)</div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">أرسل طلبك ←</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">مصمم.كوم</div>
+      <div class="footer-socials">
+        <a href="#" title="GitHub">⌨</a>
+        <a href="#" title="Instagram">◈</a>
+        <a href="#" title="LinkedIn">in</a>
+      </div>
+      <div class="footer-right">
+        <span class="footer-year">&copy; <span id="year"></span></span>
+        <button class="btn-admin" onclick="openAdmin()">إدارة</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="overlay" id="adminOverlay">
+    <div class="admin-modal">
+      <div class="admin-header">
+        <div class="admin-header-left">
+          <div class="dot"></div>
+          لوحة الإدارة
+        </div>
+        <div class="admin-header-right">
+          <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">خروج</button>
+          <button class="btn-close" onclick="closeAdmin()">✕</button>
+        </div>
+      </div>
+      <div class="admin-body" id="adminBody">
+        <!-- Login or contacts rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ── Config ────────────────────────────────
+    const API_BASE = '/api'; // change to full URL if hosting separately e.g. 'https://yoursite.com/api'
+    const ADMIN_PASS = 'admin2024';
+    const SESSION_KEY = 'portfolio_admin_auth';
+
+    // ── Year ──────────────────────────────────
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Toast ─────────────────────────────────
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast ' + (type === 'success' ? 'success' : 'error-toast');
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    // ── Form validation ───────────────────────
+    function validate() {
+      let ok = true;
+      const fields = [
+        { id: 'firstName', min: 2, err: 'الاسم الأول مطلوب' },
+        { id: 'lastName',  min: 2, err: 'اسم العائلة مطلوب' },
+        { id: 'whatsapp',  min: 7, err: 'رقم واتساب صحيح مطلوب' },
+        { id: 'projectDetails', min: 10, err: 'يرجى كتابة تفاصيل مشروعك (10 أحرف على الأقل)' },
+      ];
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const er = document.getElementById('err-' + f.id);
+        if (!el.value.trim() || el.value.trim().length < f.min) {
+          el.classList.add('error');
+          er.classList.add('show');
+          ok = false;
+        } else {
+          el.classList.remove('error');
+          er.classList.remove('show');
+        }
+      });
+      return ok;
+    }
+
+    // ── Contact form submit ───────────────────
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جاري الإرسال...';
+
+      const body = {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName:  document.getElementById('lastName').value.trim(),
+        whatsapp:  document.getElementById('whatsapp').value.trim(),
+        projectDetails: document.getElementById('projectDetails').value.trim(),
+      };
+
+      try {
+        const res = await fetch(API_BASE + '/contacts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+
+        if (res.ok) {
+          showToast('تم استلام طلبك! سأتواصل معك على الواتساب قريباً.', 'success');
+          document.getElementById('contactForm').reset();
+          ['firstName','lastName','whatsapp','projectDetails'].forEach(id => {
+            document.getElementById(id).classList.remove('error');
+            document.getElementById('err-' + id).classList.remove('show');
+          });
+        } else {
+          showToast('حدث خطأ. يرجى المحاولة مرة أخرى.', 'error');
+        }
+      } catch {
+        showToast('تعذّر الاتصال. يرجى المحاولة لاحقاً.', 'error');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'أرسل طلبك ←';
+    });
+
+    // ── Admin ─────────────────────────────────
+    function openAdmin() {
+      document.getElementById('adminOverlay').classList.add('open');
+      renderAdmin();
+    }
+
+    function closeAdmin() {
+      document.getElementById('adminOverlay').classList.remove('open');
+    }
+
+    function logout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('logoutBtn').style.display = 'none';
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      const authed = sessionStorage.getItem(SESSION_KEY) === '1';
+      document.getElementById('logoutBtn').style.display = authed ? 'block' : 'none';
+
+      if (!authed) {
+        document.getElementById('adminBody').innerHTML = `
+          <div class="login-form">
+            <div class="lock-icon">🔒</div>
+            <p class="login-hint">أدخل الباسورد للوصول إلى الطلبات</p>
+            <input class="form-input" id="adminPw" type="password" placeholder="الباسورد" style="text-align:center; margin-bottom:10px;" />
+            <div class="form-error" id="pwErr" style="text-align:center; margin-bottom:8px;">باسورد غير صحيح</div>
+            <button class="btn-submit" onclick="doLogin()">دخول</button>
+          </div>
+        `;
+        document.getElementById('adminPw').addEventListener('keydown', e => {
+          if (e.key === 'Enter') doLogin();
+        });
+        setTimeout(() => document.getElementById('adminPw')?.focus(), 100);
+      } else {
+        loadContacts();
+      }
+    }
+
+    function doLogin() {
+      const pw = document.getElementById('adminPw')?.value;
+      if (pw === ADMIN_PASS) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        document.getElementById('logoutBtn').style.display = 'block';
+        loadContacts();
+      } else {
+        document.getElementById('pwErr')?.classList.add('show');
+        document.getElementById('adminPw').value = '';
+      }
+    }
+
+    async function loadContacts() {
+      document.getElementById('adminBody').innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          ${[1,2,3].map(() => `<div style="height:80px; border-radius:12px; background:var(--bg); animation: pulse 1.5s infinite;"></div>`).join('')}
+        </div>
+      `;
+
+      try {
+        const res = await fetch(API_BASE + '/contacts');
+        const data = await res.json();
+
+        if (!data.length) {
+          document.getElementById('adminBody').innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">📋</div>
+              <p style="font-weight:700; margin-bottom:6px;">لا توجد طلبات بعد</p>
+              <p style="font-size:13px;">ستظهر الطلبات هنا فور استلامها</p>
+            </div>
+          `;
+          return;
+        }
+
+        const items = data.map(c => `
+          <div class="contact-item">
+            <div class="contact-item-header">
+              <div class="contact-name">👤 ${c.firstName} ${c.lastName}</div>
+              <div class="contact-date">${new Date(c.createdAt).toLocaleDateString('ar-SA')}</div>
+            </div>
+            <div>
+              📱 <a class="contact-wa" href="https://wa.me/${c.whatsapp.replace(/\D/g,'')}" target="_blank">${c.whatsapp}</a>
+            </div>
+            <div class="contact-details">📄 ${c.projectDetails}</div>
+          </div>
+        `).join('');
+
+        document.getElementById('adminBody').innerHTML = `
+          <p class="contact-count">${data.length} طلب مستلم</p>
+          <div class="contacts-list">${items}</div>
+        `;
+      } catch {
+        document.getElementById('adminBody').innerHTML = `
+          <div class="empty-state">
+            <p style="color:#ff6666;">تعذّر تحميل الطلبات. تأكد من أن السيرفر يعمل.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Close overlay when clicking outside
+    document.getElementById('adminOverlay').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('adminOverlay')) closeAdmin();
+    });
+  </script>
+</body>
+</html>
